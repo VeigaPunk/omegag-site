@@ -21,6 +21,10 @@ jobs:
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
         with:
           enablement: true
+      # .build-id names the omegaG commit the files came from; add the commit
+      # of this repository, which a pull request can move on its own.
+      - name: Record the deployed commit
+        run: echo "omegag-site ${GITHUB_SHA}" >> .build-id
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: .
